@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <title>本草典 · 中药材查询</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal" aria-hidden="true"><span>本</span><span>草</span></div>
+        <div class="brand-text">
+          <h1>本草典</h1>
+          <p>中药材查询 · 性味归经 · 功效主治</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input id="search" type="search" autocomplete="off" spellcheck="false"
+               placeholder="搜索药名、拼音、功效或主治，如「清热解毒」" aria-label="搜索中药材" />
+        <kbd>/</kbd>
+      </div>
+
+      <button id="fav-toggle" class="fav-toggle" type="button" aria-pressed="false">
+        <span class="star">☆</span> 收藏 <span id="fav-count" class="count">0</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">BENCAO · MATERIA MEDICA</span>
+          <h2>一草一木，<em>皆有其用</em></h2>
+          <p class="hero-desc">
+            收录 <strong id="stat-total">—</strong> 味常用中药材，分属
+            <strong id="stat-cats">—</strong> 类功效、涉及
+            <strong id="stat-meridians">—</strong> 条归经。检索药名、性味与主治，逐味查看作用、用法、禁忌与典籍原文。
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag hot">按功效搜</span>
+            <span class="hero-tag">按性味筛</span>
+            <span class="hero-tag">按归经查</span>
+            <span class="hero-tag">看禁忌</span>
+          </div>
+          <p id="source-badge" class="source-badge">正在载入药材数据…</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="ink-circle"></div>
+          <div class="vertical-title">神農嘗百草</div>
+          <div class="round-seal">本草<br />綱目</div>
+          <svg class="herb-line" viewBox="0 0 220 260" fill="none">
+            <path d="M110 258V52" />
+            <path d="M109 168c-30-4-48-22-52-48 28 2 47 18 52 48Z" />
+            <path d="M111 132c28-5 45-22 49-47-27 2-45 17-49 47Z" />
+            <path d="M110 206c-25-3-40-18-44-40 24 2 40 16 44 40Z" />
+            <path d="M111 92c22-4 36-18 40-38-22 2-36 15-40 38Z" />
+            <circle cx="110" cy="40" r="7" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-head"><h3>功效分类</h3><span id="cat-total"></span></div>
+          <div id="category-list" class="cat-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>药性</h3></div>
+          <div id="nature-list" class="chip-row"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>五味</h3></div>
+          <div id="flavor-list" class="chip-row"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>归经</h3></div>
+          <div id="meridian-list" class="chip-row"></div>
+        </div>
+        <button id="reset-filters" class="reset-btn" type="button">清除全部筛选</button>
+      </aside>
+
+      <section class="content">
+        <div class="content-head">
+          <div>
+            <h2 id="result-title">全部药材</h2>
+            <p id="result-count">正在载入…</p>
+          </div>
+          <div class="controls">
+            <div id="active-filters" class="active-filters"></div>
+            <label class="sort-label" for="sort">排序</label>
+            <select id="sort" aria-label="排序方式">
+              <option value="default">按功效分类</option>
+              <option value="name">按药名拼音</option>
+              <option value="nature">按药性</option>
+            </select>
+          </div>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty" hidden>
+          <div class="empty-mark">空</div>
+          <h3>未找到匹配的药材</h3>
+          <p>试试更短的关键词，或清除部分筛选条件。</p>
+          <button id="empty-reset" type="button">重置筛选</button>
+        </div>
+        <footer class="disclaimer">
+          <p><strong>使用提示</strong> · 本软件内容仅供中医药知识学习与检索参考，不构成诊断、处方或用药建议。中药须辨证使用，请在执业中医师指导下服用。</p>
+          <p class="credit">药材数据：<a href="https://bencaodian.org/zh/about/data/" target="_blank" rel="noopener">本草典开放数据 v1</a>（本草典编辑部 / Bencaodian Editorial，CC BY-SA 4.0），由本项目转换整理。应用框架：<a href="https://github.com/egoist/mygo" target="_blank" rel="noopener">MyGo</a>（Go + WebView）。</p>
+        </footer>
+      </section>
+    </main>
+
+    <div id="detail-backdrop" class="backdrop" hidden></div>
+    <aside id="detail" class="detail" hidden aria-label="药材详情"></aside>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
